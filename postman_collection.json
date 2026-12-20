@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "URL Shortener",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "code", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Kısa link oluştur",
+      "event": [{
+        "listen": "test",
+        "script": { "exec": [
+          "if (pm.response.code === 201) { pm.collectionVariables.set('code', pm.response.json().code); }"
+        ] }
+      }],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/urls",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"url\": \"https://example.com/cok/uzun/bir/adres\"\n}" }
+      }
+    },
+    {
+      "name": "Custom alias + son kullanma tarihiyle oluştur",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/urls",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"url\": \"https://github.com\",\n  \"alias\": \"postman-demo\",\n  \"expiresAt\": \"2027-12-31T00:00:00Z\"\n}" }
+      }
+    },
+    {
+      "name": "Redirect (302) — Settings'ten 'Automatically follow redirects' kapat",
+      "protocolProfileBehavior": { "followRedirects": false },
+      "request": { "method": "GET", "url": "{{baseUrl}}/{{code}}" }
+    },
+    {
+      "name": "Link bilgisi",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/urls/{{code}}" }
+    },
+    {
+      "name": "İstatistik",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/urls/{{code}}/stats?days=7" }
+    },
+    {
+      "name": "Sil",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/urls/{{code}}" }
+    },
+    {
+      "name": "Hata: geçersiz URL (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/urls",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"url\": \"ftp://x\"\n}" }
+      }
+    }
+  ]
+}

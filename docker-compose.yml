@@ -1,0 +1,49 @@
+name: url-shortener
+
+# Portlar .env dosyasından ya da ortam değişkeninden değiştirilebilir (bkz. .env.example).
+# Postgres ve Redis yalnızca 127.0.0.1'e açılır; dışarıdan erişilemez.
+# Varsayılanlar, makinede kurulu olabilecek Postgres (5432) ve Redis (6379) ile çakışmasın diye kaydırıldı.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: shortener
+      POSTGRES_USER: shortener
+      POSTGRES_PASSWORD: shortener
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5434}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shortener -d shortener"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"] # ID sayacı restart'ta kaybolmasın
+    ports: ["127.0.0.1:${REDIS_PORT:-6380}:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: src/UrlShortener.Api/Dockerfile
+    ports: ["${API_PORT:-8080}:8080"]
+    environment:
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=shortener;Username=shortener;Password=shortener
+      ConnectionStrings__Redis: redis:6379,abortConnect=false
+      Shortener__BaseUrl: http://localhost:${API_PORT:-8080}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
