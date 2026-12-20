@@ -257,11 +257,3 @@ curl -X DELETE localhost:8080/api/urls/kampanya
 | `DELETE /api/urls/{code}` | `204` · `404` |
 
 > Tarayıcıdan `/{code}` denendiğinde yönlendirme takip edilip hedef sayfa açılır; 302'yi görmek için `curl -i` ya da Postman kullan.
-
-## Sonraki adımlar
-
-- Kimlik doğrulama (özellikle silme için) ve link oluşturmada rate limiting
-- Adres uzunluğu sınırı
-- IP hash'inde gizli anahtarlı HMAC; ters proxy için forwarded header desteği
-- Tıklama olaylarını Redis Streams'e taşımak
-- Otomatik testler
