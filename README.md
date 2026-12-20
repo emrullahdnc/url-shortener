@@ -1,4 +1,4 @@
-# Distributed URL Shortener (MVP)
+# Distributed URL Shortener 
 
 Uzun adresleri kısa linklere çeviren, düşük gecikmeli yönlendirme ve temel tıklama analitiği sunan bir servis.
 Kısa linke gelen istek önce Redis'e bakar; sıcak linkler veritabanına hiç uğramaz.
@@ -109,7 +109,7 @@ Temiz bir makinede (hiç konteyner, hiç volume yok) adım adım. Docker **veya*
    `failed to connect to the docker API` hatası, Docker Desktop'ın açık olmadığı anlamına gelir.
 3. **Projeyi al:**
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/emrullahdnc/url-shortener
    cd url-shortener
    ```
 4. **(İsteğe bağlı) Portları değiştir:** `.env.example` dosyasını `.env` olarak kopyala ve düzenle.
@@ -151,7 +151,7 @@ Temiz bir makinede (hiç konteyner, hiç volume yok) adım adım. Docker **veya*
    ```
 5. **Projeyi al:**
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/emrullahdnc/url-shortener
    cd url-shortener
    ```
 6. **(İsteğe bağlı) Portları değiştir:** `.env.example` → `.env` (Docker bölümündeki 4. adımla aynı).
