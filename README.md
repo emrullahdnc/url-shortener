@@ -78,17 +78,7 @@ ileride birden fazla instance çalıştırılsa bile kodlar çakışmaz.
 - `expiresAt` verilirse gelecekte bir zaman olmalı; süresi dolan link yönlendirmede (`GET /{code}`) `404` verir.
   `GET /api/urls/{code}` süreye bakmaz, süresi dolmuş linkin bilgisini de döner.
 - Yalnızca `http` ve `https` adresleri kabul edilir.
-
-### Bilinen sınırlar (MVP)
-
-- **Kimlik doğrulama yok:** herkes herhangi bir linki silebilir. API portu (8080) `docker-compose.yml`'de localhost ile
-  sınırlı değildir, aynı ağdaki başkaları da erişebilir.
-- **Rate limiting yok** ve **adres uzunluğu sınırı yok** (çok uzun adresler kabul edilir).
-- Instance yeniden başlarsa kiraladığı ID bloğunun kalanı boşa gider (kodlarda boşluk olur).
-- Bir instance çökerse bellek kuyruğundaki işlenmemiş tıklamalar kaybolur; daha sağlam bir sürümde Redis Streams veya Kafka kullanılabilir.
-- Ters proxy arkasında çalışırsa IP hash'i proxy'nin IP'sinden hesaplanır (forwarded header işlenmiyor).
-- Otomatik test yok.
-
+ 
 ## Gereksinimler
 
 - Docker Desktop **veya** Podman (compose desteğiyle)
