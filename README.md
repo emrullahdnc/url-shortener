@@ -3,6 +3,7 @@
 Uzun adresleri kısa linklere çeviren, düşük gecikmeli yönlendirme ve temel tıklama analitiği sunan bir servis.
 Kısa linke gelen istek önce Redis'e bakar; sıcak linkler veritabanına hiç uğramaz.
 
+
 .NET 10 Web API (controller'lar), PostgreSQL ve Redis.
 
 ## Proje yapısı
